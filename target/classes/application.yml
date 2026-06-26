@@ -1,0 +1,76 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: lc4j-code-review
+
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/code_review_agent?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: 123456
+
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+
+mybatis-plus:
+  type-aliases-package: com.codereview.lc4j.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: auto
+
+# =============================================
+# 大模型配置（LangChain4j）
+# =============================================
+llm:
+  enabled: true
+  api-url: https://api.deepseek.com/v1
+  api-key: sk-xxxxxxxxxxxxxxxxxxxxxxxxx
+  model: deepseek-v4-flash
+  temperature: 0.1
+  max-tokens: 8192
+  timeout-seconds: 180
+  max-retries: 2
+
+# Embedding 模型配置
+embedding:
+  api-url: https://api.deepseek.com/v1
+  api-key: sk-xxxxxxxxxxxxxxxxxxxxxxxxx
+  model: bge-large-zh
+
+# =============================================
+# 审查线程池配置
+# =============================================
+review:
+  thread-pool:
+    core-size: 2
+    max-size: 4
+    queue-capacity: 100
+    keep-alive-seconds: 60
+    await-termination-seconds: 30
+  max-code-length: 50000
+  code-chunk-size: 8000
+
+# =============================================
+# RAG 检索配置
+# =============================================
+rag:
+  chunk-size: 500
+  chunk-overlap: 80
+  vector-recall-topk: 20
+  keyword-recall-topk: 10
+  final-topk: 5
+  similarity-threshold: 0.65
+  fusion-weight-vector: 0.5
+  fusion-weight-keyword: 0.3
+  fusion-weight-tag: 0.2
+
+logging:
+  level:
+    com.codereview.lc4j: DEBUG
+    com.codereview.lc4j.mapper: INFO
